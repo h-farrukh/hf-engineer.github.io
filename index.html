@@ -37,6 +37,16 @@ h2{font-size:16px;color:var(--gold);margin:0 0 16px}
 dl{display:grid;grid-template-columns:max-content 1fr;gap:10px 20px;margin:0}
 dt{color:var(--mint)}dd{margin:0;overflow-wrap:anywhere}
 @media(max-width:500px){dl{grid-template-columns:1fr;gap:2px}dd{margin-bottom:12px}}
+.tags{display:flex;flex-wrap:wrap;gap:8px;padding:0;list-style:none}
+.tags li{border:2px solid var(--copper);padding:0 8px}
+article{border-top:4px dashed var(--copper);padding-top:16px;margin-top:24px}
+h3{font:13px/1.6 "Press Start 2P",monospace;color:var(--mint);margin:0 0 8px}
+.art{display:block;width:100%;max-width:360px;height:auto;margin:8px auto;shape-rendering:crispEdges}
+summary{cursor:pointer;color:var(--gold)}
+ol.time{list-style:none;margin:0;padding:0 0 0 20px;border-left:4px solid var(--copper)}
+ol.time li{position:relative;margin-bottom:18px}
+ol.time li::before{content:"";position:absolute;left:-28px;top:6px;width:12px;height:12px;background:var(--gold)}
+ol.time b{color:var(--mint);font-weight:normal;display:block}
 footer{text-align:center;padding:24px;color:var(--mint)}
 </style>
 </head>
@@ -57,7 +67,7 @@ footer{text-align:center;padding:24px;color:var(--mint)}
 </header>
 <div id="explore">
   <h2>EXPLORE THE CHIP</h2>
-  <canvas id="chip" width="680" height="400" tabindex="0" role="img" aria-label="Chip map. Move the robot with arrow keys and press Space to open a block, or click a block. The same content is in the sections below."></canvas>
+  <canvas id="chip" width="680" height="600" tabindex="0" role="img" aria-label="Chip map. Move the robot with arrow keys and press Space to open a block, or click a block. The same content is in the sections below."></canvas>
   <div class="pad">
     <span></span><button data-d="up" aria-label="Up">&#9650;</button><span></span>
     <button data-d="left" aria-label="Left">&#9664;</button><button id="act">OPEN</button><button data-d="right" aria-label="Right">&#9654;</button>
@@ -66,25 +76,62 @@ footer{text-align:center;padding:24px;color:var(--mint)}
   <p>Arrow keys or WASD to move &middot; Space to open &middot; or just click a block</p>
 </div>
 <dialog id="box"><div id="content"></div><form method="dialog"><button>CLOSE</button></form></dialog>
-<nav aria-label="Sections"><a href="#about">ABOUT</a><a href="#skills">SKILLS</a><a href="#projects">PROJECTS</a><a href="#contact">CONTACT</a></nav>
+<nav aria-label="Sections"><a href="#about">ABOUT</a><a href="#timeline">TIMELINE</a><a href="#projects">PROJECTS</a><a href="#skills">SKILLS</a><a href="#education">EDUCATION</a><a href="#contact">CONTACT</a></nav>
 <main>
   <section id="about">
     <h2>ABOUT</h2>
     <p>Embedded controls engineer working on hybrid solar inverters, battery management systems, and DSP-based power electronics. Focused on real-time control, optimization, and embedded firmware development. Now branching into chip design.</p>
   </section>
-  <section id="skills">
-    <h2>SKILLS</h2>
-    <dl>
-      <dt>Languages</dt><dd>C, C++</dd>
-      <dt>Tools</dt><dd>MATLAB, Simulink</dd>
-      <dt>Hardware</dt><dd>TI C2000, DSP</dd>
-      <dt>Domains</dt><dd>Control Systems, Power Electronics, Embedded Systems</dd>
-      <dt>Expanding into</dt><dd>Chip Design</dd>
-    </dl>
+  <section id="timeline">
+    <h2>TIMELINE</h2>
+    <ol class="time">
+      <li><b>Jul 2025 &ndash; now</b>Sr Design Engineer, CARE, Islamabad. Resolved 30+ critical field failures (20% better MTBF), led bring-up of 5+ custom PCBs, mentored 3 interns and ran 15+ interviews.</li>
+      <li><b>Jul 2023 &ndash; Jul 2025</b>Design Engineer, CARE. Hybrid solar inverter firmware and software defined radio.</li>
+      <li><b>Jun &ndash; Aug 2022</b>Intern, xFlow Research. Audio codec analysis, cloud, Linux VMs and networking.</li>
+      <li><b>2019 &ndash; 2023</b>Electrical Engineering, NUST.</li>
+    </ol>
   </section>
   <section id="projects">
     <h2>PROJECTS</h2>
-    <p>Work across embedded control, power electronics and renewable energy systems, with chip design work to follow. Project write-ups are coming soon.</p>
+    <article id="inverter">
+      <h3>3 kW Hybrid Solar Inverter</h3><svg class="art" viewBox="0 0 240 70" aria-hidden="true"><rect x="10" y="4" width="16" height="16" fill="#e8c35a"/><g fill="#3a7bd5" stroke="#d8ffe0" stroke-width="2"><path d="M8 30h20v14H8zM28 30h20v14H28zM8 44h20v14H8zM28 44h20v14H28z"/></g><rect x="100" y="24" width="40" height="40" fill="#111a17" stroke="#7ee2a0" stroke-width="3"/><path d="M106 44q7-14 14 0t14 0" fill="none" stroke="#e8c35a" stroke-width="3"/><path d="M204 10l-16 54M204 10l16 54M192 30h24M188 46h32" stroke="#c9d6d0" stroke-width="3" fill="none"/><path d="M50 44H98M142 44H190" stroke="#e8c35a" stroke-width="6" stroke-dasharray="8 8"><animate attributeName="stroke-dashoffset" from="32" to="0" dur="1s" repeatCount="indefinite"/></path></svg>
+      <p>Real-time control firmware for a grid, PV and battery inverter on a low-cost TI C2000 DSP.</p>
+      <ul class="tags"><li>TI C2000 F2800137</li><li>MATLAB/Simulink</li><li>ePWM</li><li>ADC</li><li>SPI</li></ul>
+      <ul><li>Modeled PLL, MPPT, battery buck-boost and PR-based grid voltage/current control.</li><li>Optimized ISR execution time to 50 &micro;s on the smallest DSP in its family.</li><li>Reached &plusmn;1% grid-tied voltage regulation with stable standalone operation.</li></ul>
+      <details><summary>More details</summary><ul><li>Designed an event-driven state machine for grid, PV and battery source priority.</li><li>Built over/under-voltage, overcurrent, thermal, anti-islanding and source-loss protection.</li><li>Set up dead-time insertion, midpoint ADC sampling and SPI cloud telemetry.</li></ul></details>
+    </article>
+    <article id="sdr">
+      <h3>Software Defined Radio</h3><svg class="art" viewBox="0 0 240 70" aria-hidden="true"><path d="M30 66V24M18 66h24" stroke="#c9d6d0" stroke-width="4"/><rect x="24" y="14" width="12" height="12" fill="#e8c35a"/><g fill="none" stroke="#7ee2a0" stroke-width="3"><path d="M46 10q10 10 0 20"/><path d="M58 4q18 16 0 32"/><animate attributeName="opacity" values="1;.15;1" dur="1.2s" repeatCount="indefinite"/></g><g fill="#7ee2a0"><rect x="90" y="56" width="8" height="6"><animate attributeName="height" values="6;10;6" dur="0.4s" repeatCount="indefinite"/></rect><rect x="102" y="53" width="8" height="9"><animate attributeName="height" values="9;13;9" dur="0.6s" repeatCount="indefinite"/></rect><rect x="114" y="55" width="8" height="7"><animate attributeName="height" values="7;11;7" dur="0.8s" repeatCount="indefinite"/></rect><rect x="126" y="50" width="8" height="12"><animate attributeName="height" values="12;16;12" dur="0.4s" repeatCount="indefinite"/></rect><rect x="138" y="32" width="8" height="30"><animate attributeName="height" values="30;34;30" dur="0.6s" repeatCount="indefinite"/></rect><rect x="150" y="12" width="8" height="50"><animate attributeName="height" values="50;54;50" dur="0.8s" repeatCount="indefinite"/></rect><rect x="162" y="28" width="8" height="34"><animate attributeName="height" values="34;38;34" dur="0.4s" repeatCount="indefinite"/></rect><rect x="174" y="48" width="8" height="14"><animate attributeName="height" values="14;18;14" dur="0.6s" repeatCount="indefinite"/></rect><rect x="186" y="54" width="8" height="8"><animate attributeName="height" values="8;12;8" dur="0.8s" repeatCount="indefinite"/></rect><rect x="198" y="52" width="8" height="10"><animate attributeName="height" values="10;14;10" dur="0.4s" repeatCount="indefinite"/></rect><rect x="210" y="56" width="8" height="6"><animate attributeName="height" values="6;10;6" dur="0.6s" repeatCount="indefinite"/></rect><rect x="222" y="54" width="8" height="8"><animate attributeName="height" values="8;12;8" dur="0.8s" repeatCount="indefinite"/></rect></g></svg>
+      <p>Signal quality estimation across FPGA, DSP and ARM platforms.</p>
+      <ul class="tags"><li>Xilinx FPGA</li><li>TI DSP</li><li>ARM Cortex-M</li></ul>
+      <ul><li>Implemented and optimized narrowband SNR estimation algorithms.</li><li>Improved detection accuracy by 15% in noisy channels.</li></ul>
+      <details><summary>More details</summary><ul><li>Authored a public SDR knowledge base covering beginner to advanced FPGA/DSP workflows.</li></ul></details>
+    </article>
+    <article id="dns">
+      <h3>DPDK DNS Acceleration</h3><svg class="art" viewBox="0 0 240 70" aria-hidden="true"><g fill="#111a17" stroke="#7ee2a0" stroke-width="3"><path d="M10 18h40v32H10zM180 6h44v18h-44zM180 26h44v18h-44zM180 46h44v18h-44z"/></g><path d="M54 34H176" stroke="#b87333" stroke-width="4"/><g fill="#e8c35a"><rect y="29" width="10" height="10" x="54"><animate attributeName="x" from="54" to="166" dur="1s" begin="0.00s" repeatCount="indefinite"/></rect><rect y="29" width="10" height="10" x="54"><animate attributeName="x" from="54" to="166" dur="1s" begin="0.33s" repeatCount="indefinite"/></rect><rect y="29" width="10" height="10" x="54"><animate attributeName="x" from="54" to="166" dur="1s" begin="0.66s" repeatCount="indefinite"/></rect></g></svg>
+      <p>Final year project with xFlow Research: a faster DNS server for cloud environments.</p>
+      <ul class="tags"><li>C++</li><li>DPDK</li><li>Bind9</li><li>Linux</li></ul>
+      <ul><li>Improved packet processing speed by 45% with kernel bypass.</li><li>Cut average DNS query latency from 2.3 ms to 1.2 ms.</li></ul>
+      <details><summary>More details</summary><ul><li>Implemented a TCP/IP stack in user space.</li><li>Improved reliability under 10,000+ concurrent clients.</li><li>Benchmarked latency, packet loss and throughput.</li></ul></details>
+    </article>
+  </section>
+  <section id="skills">
+    <h2>SKILLS</h2>
+    <dl>
+      <dt>Languages</dt><dd>C, Embedded C, C++, Python, MATLAB/Simulink, FreeRTOS</dd>
+      <dt>Hardware</dt><dd>TI C2000, STM32F4, ARM Cortex-M, FPGAs (Altera/Intel), 8051, 8086, Arduino, ESP32</dd>
+      <dt>Control</dt><dd>PID tuning, MPPT, PWM, grid-tied inverter control</dd>
+      <dt>Networking</dt><dd>DPDK, TCP/IP, Bind9 DNS, kernel bypass</dd>
+      <dt>Tools</dt><dd>Quartus II, Proteus, CCS, Linux, JTAG/ISP, oscilloscopes, logic analyzers</dd>
+      <dt>Expanding into</dt><dd>Chip Design</dd>
+    </dl>
+  </section>
+  <section id="education">
+    <h2>EDUCATION</h2>
+    <p>Bachelor of Electrical Engineering<br>National University of Science and Technology (NUST), Islamabad, 2019 &ndash; 2023</p>
+    <ul class="tags"><li>Digital System Design</li><li>Embedded System Design</li><li>Computer Communication Networks</li></ul>
+    <h3>Course project</h3>
+    <p>Fire alarm detection on an ESP32 with an INMP441 microphone, sending web and email alerts.</p>
   </section>
   <section id="contact">
     <h2>CONTACT</h2>
@@ -100,13 +147,18 @@ footer{text-align:center;padding:24px;color:var(--mint)}
 <script>
 (()=>{
 const c=document.getElementById('chip'),g=c.getContext('2d'),box=document.getElementById('box');
-const blocks=[['CPU','About','about',40,40],['FLASH','Projects','projects',500,40],['ADC','Skills','skills',40,280],['UART','Contact','contact',500,280]]
- .map(([n,l,id,x,y])=>({n,l,id,x,y,w:140,h:80}));
-const bot={x:340,y:200,face:1,step:0},held={},seen=new Set();
+const blocks=[['CPU','About','about',40,40],['TIMER','Timeline','timeline',270,40],['ROM','Education','education',500,40],
+ ['','Inverter','inverter',40,255],['','Radio','sdr',270,255],['','DNS','dns',500,255],
+ ['ADC','Skills','skills',40,470],['???','Danger','zap',270,470],['UART','Contact','contact',500,470]]
+ .map(([n,l,id,x,y])=>({n,l,id,x,y,w:140,h:90}));
+let zap=0;const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const age=()=>zap?(performance.now()-zap)/1000:99;
+const bot={x:340,y:192,face:1,step:0},held={},seen=new Set();
 let target=null,last=0,visible=true;
 const near=()=>blocks.find(b=>bot.x>b.x-30&&bot.x<b.x+b.w+30&&bot.y>b.y-30&&bot.y<b.y+b.h+30);
 function open(b){
-  if(!b||box.open)return;
+  if(!b||box.open||age()<4.8)return;
+  if(b.id==='zap'){zap=performance.now();target=null;for(const k in held)held[k]=false;return}
   seen.add(b.id);target=null;for(const k in held)held[k]=false;
   document.getElementById('content').innerHTML=document.getElementById(b.id).innerHTML;
   box.showModal();box.scrollTop=0;
@@ -122,9 +174,9 @@ addEventListener('keyup',e=>{const k=keys[e.key]||keys[e.key.toLowerCase()];if(k
 c.addEventListener('blur',()=>{for(const k in held)held[k]=false});
 c.addEventListener('click',e=>{
   c.focus({preventScroll:true});
-  const r=c.getBoundingClientRect(),x=(e.clientX-r.left-4)*680/c.clientWidth,y=(e.clientY-r.top-4)*400/c.clientHeight;
+  const r=c.getBoundingClientRect(),x=(e.clientX-r.left-4)*680/c.clientWidth,y=(e.clientY-r.top-4)*600/c.clientHeight;
   const b=blocks.find(b=>x>=b.x&&x<=b.x+b.w&&y>=b.y&&y<=b.y+b.h);
-  target=b?{x:b.x+b.w/2,y:b.y<200?b.y+b.h+14:b.y-18,b}:{x,y};
+  target=b?{x:b.x+b.w/2,y:b.y<100?b.y+b.h+14:b.y-18,b}:{x,y};
 });
 document.querySelectorAll('[data-d]').forEach(el=>{
   const set=v=>{held[el.dataset.d]=v;target=null};
@@ -135,36 +187,56 @@ document.getElementById('act').onclick=()=>open(near());
 document.getElementById('go').addEventListener('click',e=>{e.preventDefault();document.getElementById('explore').scrollIntoView();c.focus({preventScroll:true})});
 const rect=(col,x,y,w,h)=>{g.fillStyle=col;g.fillRect(Math.round(x),Math.round(y),w,h)};
 const text=(t,x,y,size,col)=>{g.fillStyle=col;g.font=size+'px VT323, monospace';g.textAlign='center';g.fillText(t,x,y)};
+function icon(id,x,y,t){
+  const on=Math.floor(t/400)%2;
+  if(id==='inverter'){rect('#e8c35a',x-40,y+4,14,14);for(let i=0;i<3;i++)for(let j=0;j<2;j++)rect('#3a7bd5',x-14+i*18,y+10+j*18,16,16)}
+  else if(id==='sdr'){rect('#c9d6d0',x-3,y+14,6,32);rect('#c9d6d0',x-14,y+42,28,5);rect('#e8c35a',x-7,y+4,14,12);
+    for(const d of [18,30]){rect('#7ee2a0',x-d,y+(on?2:6),5,on?20:12);rect('#7ee2a0',x+d-5,y+(on?2:6),5,on?20:12)}}
+  else for(let i=0;i<3;i++){rect('#7ee2a0',x-24,y+4+i*15,48,12);rect('#111a17',x-21,y+7+i*15,42,6);rect('#e8c35a',x+(on^i%2?10:2),y+7+i*15,6,6)}
+}
 function draw(t){
-  rect('#0b2b1d',0,0,680,400);
-  for(let x=10;x<680;x+=33)for(let y=10;y<400;y+=33)rect('#14432d',x,y,3,3);
+  rect('#0b2b1d',0,0,680,600);
+  for(let x=10;x<680;x+=33)for(let y=10;y<600;y+=33)rect('#14432d',x,y,3,3);
   g.strokeStyle='#b87333';g.lineWidth=6;g.beginPath();
-  for(const [a,b,d,e] of [[180,80,500,80],[180,320,500,320],[110,120,110,280],[570,120,570,280],[340,80,340,320]]){g.moveTo(a,b);g.lineTo(d,e)}
+  for(const [a,b,d,e] of [[180,85,500,85],[110,130,110,470],[340,130,340,470],[570,130,570,470],[180,300,500,300],[180,515,500,515]]){g.moveTo(a,b);g.lineTo(d,e)}
   g.stroke();
-  [[180,80],[330,120],[500,320],[110,260],[570,150]].forEach(([x,y],i)=>{
-    const f=(t/2500+i*.2)%1;
-    const [dx,dy]=[[320,0],[0,160],[-320,0],[0,-140],[0,130]][i];
-    rect('#e8c35a',x+dx*f-4,y+dy*f-4,8,8);
+  [[180,85,320,0],[340,130,0,125],[500,515,-320,0],[110,455,0,-110],[570,135,0,120]].forEach(([x,y,dx,dy],i)=>{
+    const f=(t/2500+i*.2)%1;rect('#e8c35a',x+dx*f-4,y+dy*f-4,8,8);
   });
   const n=near();
   for(const b of blocks){
     for(let i=12;i<b.w-8;i+=24){rect('#e8c35a',b.x+i,b.y-8,8,8);rect('#e8c35a',b.x+i,b.y+b.h,8,8)}
     rect(b===n?'#e8c35a':'#7ee2a0',b.x,b.y,b.w,b.h);rect('#111a17',b.x+4,b.y+4,b.w-8,b.h-8);
-    text(b.n,b.x+70,b.y+38,32,'#d8ffe0');text(b.l,b.x+70,b.y+62,22,'#7ee2a0');
+    if(b.n){text(b.n,b.x+70,b.y+42,32,b.id==='zap'?'#ff7b6b':'#d8ffe0');text(b.l,b.x+70,b.y+68,22,'#7ee2a0')}
+    else{icon(b.id,b.x+70,b.y+7,t);text(b.l,b.x+70,b.y+82,24,'#d8ffe0')}
     if(seen.has(b.id))rect('#e8c35a',b.x+b.w-18,b.y+10,8,8);
   }
-  const x=bot.x-18,y=bot.y-24,s=bot.step?Math.floor(t/120)%2*4:0;
+  const x=bot.x-18,y=bot.y-24,s=bot.step?Math.floor(t/120)%2*4:0,a=age(),fried=a<3.2;
   rect('rgba(0,0,0,.4)',x,y+46,36,6);
-  rect('#e8c35a',x+15,y,6,10);
-  rect('#c9d6d0',x,y+10,36,28);
-  rect('#0b2b1d',x+6+bot.face*2,y+18,8,8);rect('#0b2b1d',x+22+bot.face*2,y+18,8,8);
-  rect('#8a9a93',x+6,y+38,8,10-s);rect('#8a9a93',x+22,y+38,8,6+s);
-  if(n)text('SPACE / OPEN: '+n.l,340,n.y<200?200-60:270,24,'#e8c35a');
-  if(seen.size===4)text('ALL BLOCKS EXPLORED!',340,388,24,'#e8c35a');
+  if(fried){for(const [dx,h] of [[2,10],[10,16],[18,8],[26,14]])rect('#c9d6d0',x+dx,y+10-h,4,h)}else rect('#e8c35a',x+15,y,6,10);
+  rect(fried?'#3a3a3a':'#c9d6d0',x,y+10,36,28);
+  if(fried){g.fillStyle='#fff';for(const ex of [x+6,x+22])for(const [i,j] of [[0,0],[6,0],[3,3],[0,6],[6,6]])g.fillRect(Math.round(ex+i),Math.round(y+18+j),3,3)}
+  else{rect('#0b2b1d',x+6+bot.face*2,y+18,8,8);rect('#0b2b1d',x+22+bot.face*2,y+18,8,8)}
+  rect(fried?'#2a2a2a':'#8a9a93',x+6,y+38,8,10-s);rect(fried?'#2a2a2a':'#8a9a93',x+22,y+38,8,6+s);
+  if(a<4.8){
+    if(a<.25&&!calm)rect('rgba(255,255,220,'+(1-a*4)+')',0,0,680,600);
+    if(a<1.6&&!calm)for(let i=0;i<40;i++){
+      const an=i*2.4,v=60+(i*37)%140,q=(a*1.6+i*.07)%1;
+      rect(i%3?'#e8c35a':'#fff',bot.x+Math.cos(an)*v*q,bot.y+Math.sin(an)*v*q+60*q*q,6,6);
+    }
+    if(fried)for(let i=0;i<5;i++){const q=(a*.8+i*.2)%1;rect('rgba(190,190,190,'+(1-q)*.7+')',bot.x-6+Math.sin(i*3+q*5)*12,y-10-q*55,8+q*10,8+q*10)}
+    const ty=bot.y>110?bot.y-70:bot.y+60;
+    const bubble=(m,col)=>{rect('#111a17',190,ty-24,300,34);text(m,340,ty,28,col)};
+    if(a<1.6)bubble('ZZZAP!','#ff7b6b');
+    else if(a<3.2){bubble('REBOOTING...','#7ee2a0');rect('#111a17',258,ty+14,164,16);rect('#7ee2a0',262,ty+18,156*(a-1.6)/1.6,8)}
+    else bubble('Note to self: don\'t.','#e8c35a');
+  }
+  if(n&&a>=4.8)text('SPACE / OPEN: '+n.l,340,n.y>400?430:200,24,'#e8c35a');
+  if(seen.size===8)text('ALL STOPS EXPLORED! GG',340,588,24,'#e8c35a');
 }
 function frame(t){
   const dt=Math.min((t-last)/1000,.05);last=t;
-  if(!box.open){
+  if(!box.open&&age()>=3.2){
     let dx=(held.right?1:0)-(held.left?1:0),dy=(held.down?1:0)-(held.up?1:0),arrive=null;
     if(target){
       const ex=target.x-bot.x,ey=target.y-bot.y,d=Math.hypot(ex,ey);
@@ -173,7 +245,7 @@ function frame(t){
     const len=Math.hypot(dx,dy);bot.step=len?1:0;
     if(len){
       const v=220*dt/Math.max(len,1);
-      bot.x=Math.max(20,Math.min(660,bot.x+dx*v));bot.y=Math.max(28,Math.min(372,bot.y+dy*v));
+      bot.x=Math.max(20,Math.min(660,bot.x+dx*v));bot.y=Math.max(28,Math.min(572,bot.y+dy*v));
       if(dx)bot.face=Math.sign(dx);
     }
     if(arrive)open(arrive);
@@ -183,6 +255,7 @@ function frame(t){
 }
 new IntersectionObserver(e=>visible=e[0].isIntersecting).observe(c);
 requestAnimationFrame(frame);
+if(calm)document.querySelectorAll('svg.art').forEach(v=>v.pauseAnimations());
 })();
 </script>
 </body>
